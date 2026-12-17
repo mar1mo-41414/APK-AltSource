@@ -68,7 +68,19 @@ AltSource JSON (`apps[]` の `versions[]` + 旧形式のトップレベル項目
 - Jetpack Compose (Material3)、Coil、minSdk 26。UI は黒背景・青いカード・ピル型タブバーの LiveContainer 風。
 - インストールは PackageInstaller セッション + 結果受信用の BroadcastReceiver。
 - 更新判定は versionCode の比較。同じ versionCode のアプリは「更新」にならないので、配布時は versionCode を上げる。
-- release ビルドは debug 鍵で署名しています。配布用途では自前の鍵に差し替えてください。
+- 署名: 環境変数 `RELEASE_KEYSTORE` (+ `RELEASE_KEYSTORE_PASSWORD` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASSWORD`) があればその鍵、
+  無ければ debug 鍵で署名します。**鍵が変わると既存インストールの上書き更新ができなくなる**ので、リリースでは同じ鍵を使い続けてください。
+
+## リリース手順
+
+1. `android/app/build.gradle.kts` の `versionCode` を上げ、`versionName` を新しい版にする
+2. コミットして push
+3. `git tag vX.Y.Z && git push origin vX.Y.Z`
+
+タグ push で GitHub Actions (`.github/workflows/release.yml`) が、タグと `versionName` の一致確認 → 単体テスト →
+署名付き release APK のビルド → Releases に `APKInstaller-vX.Y.Z.apk` を添付、まで行います。
+署名鍵は Secrets (`RELEASE_KEYSTORE_BASE64` / `RELEASE_KEYSTORE_PASSWORD` / `RELEASE_KEY_ALIAS` / `RELEASE_KEY_PASSWORD`) で渡します。
+未設定でも debug 鍵でビルドされます (フォークなど)。
 - 単体テスト: `SplitSelectorTest` / `BundleTocTest` (`./gradlew :app:testDebugUnitTest`)。
 
 ## 検証方法

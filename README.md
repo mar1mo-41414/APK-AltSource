@@ -40,6 +40,8 @@ bash scripts/install.sh               # venv 作成 + systemd ユーザーサー
 
 ### アプリ
 
+[Releases](../../releases) に `APKInstaller-vX.X.X.apk` があります。自分でビルドする場合:
+
 ```bash
 cd android
 echo "sdk.dir=$HOME/Android/Sdk" > local.properties   # SDK の場所

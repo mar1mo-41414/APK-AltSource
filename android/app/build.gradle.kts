@@ -14,11 +14,23 @@ android {
         versionCode = 3
         versionName = "1.1.0"
     }
+    // 署名鍵: 環境変数 RELEASE_KEYSTORE (+ _PASSWORD / RELEASE_KEY_ALIAS / RELEASE_KEY_PASSWORD) があればそれで、
+    // 無ければ debug 鍵で署名する (自分でビルドして直接インストールできるように)。
+    val releaseKeystore: String? = System.getenv("RELEASE_KEYSTORE")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            // 個人用: debug 鍵で署名して直接インストール可能にする
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName(if (releaseKeystore != null) "release" else "debug")
         }
     }
     compileOptions {
