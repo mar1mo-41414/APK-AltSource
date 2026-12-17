@@ -1,0 +1,14 @@
+config.json
+start-note.md
+*.pyc
+__pycache__/
+.venv/
+.DS_Store
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+*.jks
+*.keystore

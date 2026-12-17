@@ -1,0 +1,28 @@
+[Unit]
+Description=AltSource HTTP server for APKs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# __ROOT__ / __PYTHON__ are substituted by scripts/install.sh
+WorkingDirectory=__ROOT__
+ExecStart=__PYTHON__ __ROOT__/apk_altsource_serve.py __ROOT__/config.json
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=true
+LockPersonality=true
+# aapt2 を PATH 上で見つけられるように (例: /usr/bin/aapt2)
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

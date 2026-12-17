@@ -1,0 +1,18 @@
+{
+  "apk_dir": "/path/to/apks",
+  "listen_bind": "0.0.0.0",
+  "listen_port": 8988,
+
+  "source_name": "My APK source",
+  "source_identifier": "example.apk.altsource",
+  "source_subtitle": "self-hosted APK source",
+
+  "base_url": "http://192.168.x.x:8988",
+  "json_path": "altsource.json",
+
+  "developer_default": "unknown",
+  "tint_color": "3B82F6",
+  "category_default": "other",
+
+  "cache_dir": "/path/to/apks/.cache"
+}
